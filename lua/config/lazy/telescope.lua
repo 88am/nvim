@@ -12,10 +12,12 @@ return {
         local builtin = require('telescope.builtin')
         telescope.setup({
             defaults = {
-                i = {
-                    ["<C-g>"] = "which_key"
-                }
-            }
+                mappings = {
+                    i = {
+                        ["<C-g>"] = "which_key",
+                    },
+                },
+            },
         })
 
         vim.keymap.set('n', '<leader>ff', builtin.find_files, {})

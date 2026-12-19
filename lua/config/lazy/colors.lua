@@ -12,6 +12,7 @@ end
 return {
     {
         "folke/tokyonight.nvim",
+        lazy = true,
         dependencies = {
             "rktjmp/lush.nvim",
         },
@@ -33,6 +34,7 @@ return {
     {
         "rose-pine/neovim",
         name = "rose-pine",
+        lazy = true,
         config = function()
             require('rose-pine').setup({
                 disable_background = true,
@@ -46,6 +48,9 @@ return {
     {
         "savq/melange-nvim",
         name = "melange",
+        lazy = false,
+        priority = 1000,
+        dependencies = { "rktjmp/lush.nvim" },
         config = function()
             Colors()
         end

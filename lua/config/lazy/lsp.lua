@@ -15,11 +15,6 @@ return {
     },
 
     config = function()
-        require("conform").setup({
-            formatters_by_ft = {
-            }
-        })
-
         local cmp = require('cmp')
         local cmp_lsp = require("cmp_nvim_lsp")
         local capabilities = vim.tbl_deep_extend(
@@ -27,6 +22,19 @@ return {
             {},
             vim.lsp.protocol.make_client_capabilities(),
             cmp_lsp.default_capabilities())
+
+        -- applies to every server; mason-lspconfig v2 enables installed servers automatically
+        vim.lsp.config("*", { capabilities = capabilities })
+
+        vim.lsp.config("lua_ls", {
+            settings = {
+                Lua = {
+                    diagnostics = {
+                        globals = { "vim" },
+                    },
+                },
+            },
+        })
 
         require("fidget").setup({})
         require("mason").setup()
@@ -38,26 +46,6 @@ return {
                 "gopls",
                 "clangd",
             },
-
-            handlers = {
-                function(server_name)
-                    vim.lsp.enable(server_name)
-                    vim.lsp.config(server_name, {
-                        capabilities = capabilities
-                    }
-                    )
-                end,
-            },
-
-            vim.lsp.config("lua_ls", {
-                settings = {
-                    Lua = {
-                        diagnostics = {
-                            globals = { "vim" } }
-                    }
-                }
-            }
-            )
         })
 
         local cmp_select = { behavior = cmp.SelectBehavior.Select }
